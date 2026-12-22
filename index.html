@@ -45,12 +45,12 @@ footer span{display:block;margin-top:14px;color:var(--soft);font-size:15px}
 <script>{
 // Qiymətlər buradadır: [ad, qiymət, qeyd]
 const M=[
-["kruasanlar","Kruasanlar",[["Sadə kruasan",4],["Papyon kruasan",5.5,"Bantik"],["New York roll",6],["Badamlı kruasan",7],["Fıstıqlı kruasan",7.5],["Manqolu kruasan",7],["Şokoladlı kruasan",7],["Rafaello kruasan",7.5],["Çiyələkli kruasan",7.5],["Bananlı kruasan",7.5],["Cinnabon roll",4,"Darçınlı"]]],
-["desertler","Desertlər",[["San Sebastian çizkeyk",5,"1 dilim"],["Tort kruasan",20,"5–6 nəfərlik"]]],
-["sendvicler","Sendviçlər",[["Somonlu kruasan sendviç",11.5],["Toyuqlu kruasan sendviç",10]]],
-["qehve","Qəhvə",[["Espresso single",3],["Espresso double",3],["Americano S",4.5],["Americano M",5],["Latte S",5.5],["Latte M",6],["Cappuccino S",5.5],["Cappuccino M",6],["Türk qəhvəsi",5]]],
-["cay","Çay",[["Qara çay, çaynik",8,"Peçenye ilə"],["Earl Grey, çaynik",8,"Peçenye ilə"],["Legend çay, çaynik",9,"Peçenye ilə"],["Qara çay, fincan",2],["Earl Grey, fincan",2],["Yaşıl çay, fincan",2]]],
-["soyuq","Soyuq içkilər",[["Coca-Cola",4],["Coca-Cola Zero",4],["Fanta",4],["Sprite",4],["Sirab qazlı / qazsız",5],["Qazlı su",4]]]];
+["kruasanlar","Croissant",[["Plain croissant",4,"Sadə"],["Papyon croissant",5.5,"Bantik"],["New York roll croissant",6],["Almond croissant",7,"Badamlı"],["Pistachio croissant",7.5,"Fıstıqlı"],["Mango croissant",7],["Chocolate croissant",7],["Cinnabon roll",4,"Darçınlı"],["Rafaello croissant",7.5],["Strawberry croissant",7.5],["Banana croissant",7.5]]],
+["desertler","Dessert",[["San Sebastián cheesecake",5,"1 dilim"],["Tort croissant",20,"5–6 nəfərlik"]]],
+["sendvicler","Sandwich",[["Salmon croissant sandwich",11.5],["Chicken croissant sandwich",10]]],
+["qehve","Coffee",[["Espresso single",3],["Espresso double",3],["Americano S",4.5],["Americano M",5],["Latte S",5.5],["Latte M",6],["Cappuccino",5.5],["Cappuccino M",6],["Türk kahvesi",5]]],
+["cay","Tea",[["Black tea pot",8,"Cookie"],["Early tea pot",8,"Cookie"],["Legend tea pot",9,"Cookie"],["Black tea cup",2],["Early tea cup",2],["Green tea cup",2]]],
+["soyuq","Cold drinks",[["Coca-Cola",4],["Coca-Cola Zero",4],["Fanta",4],["Sprite",4],["Sirab sparkling / still",5],["Sparkling water",4]]]];
 const $=i=>document.getElementById(i);
 $("nav").innerHTML=M.map(([i,t])=>`<a href="#${i}">${t}</a>`).join("");
 $("menu").innerHTML=M.map(([i,t,r])=>`<section id="${i}"><h2>${t}</h2><ul>${r.map(([n,p,q])=>`<li><span>${n}${q?`<small>${q}</small>`:""}</span><b>${p.toFixed(2)} ₼</b></li>`).join("")}</ul></section>`).join("");
