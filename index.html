@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><title>Ay Croissant menyu</title>
+<meta name="description" content="Ay Croissant menyusu və qiymətləri"><meta property="og:title" content="Ay Croissant menyu"><meta property="og:description" content="Gününüzə şirin bir toxunuş!"><meta property="og:image" content="https://nevaizaur-ui.github.io/ay-croissant/logo.jpg"><link rel="icon" href="logo.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Noto+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#10382b;--deep:#0a271d;--ink:#fbf3e2;--soft:#c9d3c4;--gold:#e2bd78;--line:#335746}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Noto Sans",Roboto,sans-serif}
+h1,h2{font-family:Lora,Georgia,serif;color:var(--gold);line-height:1.1;margin:0}
+a{color:inherit}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w{max-width:680px;margin:auto;padding-inline:18px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--deep);text-align:center;padding:26px 0 0}
+.logo{width:124px;height:124px;border-radius:50%;display:block;margin:0 auto 14px}
+h1{font-size:clamp(34px,10vw,48px)}header p{margin:8px 0 20px;color:var(--soft)}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;max-width:900px;margin:auto}
+.ph img{width:100%;height:clamp(150px,44vw,300px);object-fit:cover;display:block}
+</style>
+<header><img class="logo" src="logo.jpg" alt="Ay Croissant loqosu"><h1>Ay Croissant</h1><p>Gününüzə şirin bir toxunuş!</p>
+<div class="ph"><img src="p1.jpg" alt="Papyon kruasan"><img src="p3.jpg" alt="Sadə kruasanlar"><img src="p2.jpg" alt="Meyvəli kruasan"></div></header>
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding-block:10px}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #587866;border-radius:22px;text-decoration:none;font-size:15px;font-weight:500}
+nav a.on{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+section{padding-top:30px;scroll-margin-top:112px}h2{font-size:29px;margin-bottom:6px}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+li small{display:block;color:var(--soft);font-size:14px}
+b{color:var(--gold);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+</style>
+<nav aria-label="Menyu bölmələri"><div class="w" id="nav"></div></nav>
+<main class="w" id="menu"></main>
+<style>
+footer{background:var(--deep);margin-top:44px;padding:32px 0 40px;text-align:center}
+footer p{margin:0 0 16px;font-size:18px}
+.dm{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--gold);color:var(--deep);font-weight:600;text-decoration:none}
+footer span{display:block;margin-top:14px;color:var(--soft);font-size:15px}
+</style>
+<footer><div class="w"><p>Sifariş və məlumat üçün bizə yazın</p><a class="dm" href="https://ig.me/m/ay.croissant" target="_blank" rel="noopener">Instagram-da yaz</a><span>@ay.croissant</span></div></footer>
+<script>{
+// Qiymətlər buradadır: [ad, qiymət, qeyd]
+const M=[
+["kruasanlar","Kruasanlar",[["Sadə kruasan",4],["Papyon kruasan",5.5,"Bantik"],["New York roll",6],["Badamlı kruasan",7],["Fıstıqlı kruasan",7.5],["Manqolu kruasan",7],["Şokoladlı kruasan",7],["Rafaello kruasan",7.5],["Çiyələkli kruasan",7.5],["Bananlı kruasan",7.5],["Cinnabon roll",4,"Darçınlı"]]],
+["desertler","Desertlər",[["San Sebastian çizkeyk",5,"1 dilim"],["Tort kruasan",20,"5–6 nəfərlik"]]],
+["sendvicler","Sendviçlər",[["Somonlu kruasan sendviç",11.5],["Toyuqlu kruasan sendviç",10]]],
+["qehve","Qəhvə",[["Espresso single",3],["Espresso double",3],["Americano S",4.5],["Americano M",5],["Latte S",5.5],["Latte M",6],["Cappuccino S",5.5],["Cappuccino M",6],["Türk qəhvəsi",5]]],
+["cay","Çay",[["Qara çay, çaynik",8,"Peçenye ilə"],["Earl Grey, çaynik",8,"Peçenye ilə"],["Legend çay, çaynik",9,"Peçenye ilə"],["Qara çay, fincan",2],["Earl Grey, fincan",2],["Yaşıl çay, fincan",2]]],
+["soyuq","Soyuq içkilər",[["Coca-Cola",4],["Coca-Cola Zero",4],["Fanta",4],["Sprite",4],["Sirab qazlı / qazsız",5],["Qazlı su",4]]]];
+const $=i=>document.getElementById(i);
+$("nav").innerHTML=M.map(([i,t])=>`<a href="#${i}">${t}</a>`).join("");
+$("menu").innerHTML=M.map(([i,t,r])=>`<section id="${i}"><h2>${t}</h2><ul>${r.map(([n,p,q])=>`<li><span>${n}${q?`<small>${q}</small>`:""}</span><b>${p.toFixed(2)} ₼</b></li>`).join("")}</ul></section>`).join("");
+const L=[...$("nav").children],S=[...document.querySelectorAll("section")];
+const mark=()=>{let k=0;S.forEach((s,i)=>{if(s.getBoundingClientRect().top<180)k=i});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=S.length-1;L.forEach((a,i)=>a.classList.toggle("on",i===k))};
+addEventListener("scroll",mark,{passive:true});mark();
+}</script></body></html>
